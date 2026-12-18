@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVSmart AI - CV Analyzer</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #635bff;
+            --dark: #17172e;
+            --muted: #77778c;
+            --bg: #f7f8fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--dark);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #ededf3;
+            padding: 17px 0;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .brand span {
+            color: var(--primary);
+        }
+
+        .hero {
+            padding: 65px 0 35px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            background: #eeedff;
+            color: var(--primary);
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 800;
+            margin-top: 25px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 600px;
+            margin: 18px auto;
+            line-height: 1.8;
+        }
+
+        .main-card {
+            background: white;
+            border: 1px solid #ededf3;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 35px rgba(30, 30, 70, .05);
+        }
+
+        .form-label {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            border: 1px solid #e2e2ec;
+            border-radius: 11px;
+            padding: 13px 15px;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 91, 255, .1);
+        }
+
+        textarea {
+            min-height: 250px;
+            resize: vertical;
+        }
+
+        .btn-analyze {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 11px;
+            padding: 15px;
+            font-weight: 700;
+            width: 100%;
+            transition: .2s;
+        }
+
+        .btn-analyze:hover {
+            background: #5148e5;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #ededf3;
+            border-radius: 16px;
+            padding: 24px;
+            height: 100%;
+        }
+
+        .feature-icon {
+            background: #eeedff;
+            color: var(--primary);
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 17px;
+        }
+
+        #resultSection {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .result-content {
+            white-space: pre-wrap;
+            line-height: 1.8;
+            color: #39394f;
+            overflow-wrap: anywhere;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 35px;
+        }
+
+        footer {
+            background: white;
+            border-top: 1px solid #ededf3;
+            padding: 25px 0;
+            margin-top: 75px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        @media(max-width: 576px) {
+            .main-card {
+                padding: 20px;
+            }
+
+            .hero {
+                padding-top: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a class="brand text-decoration-none" href="#">
+            <i class="bi bi-stars"></i> CVSmart<span>AI</span>
+        </a>
+
+        <span class="badge rounded-pill text-bg-light p-2">
+            <i class="bi bi-robot text-primary"></i> AI Powered
+        </span>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <span class="hero-badge">
+            <i class="bi bi-stars"></i> SMART CV ANALYZER
+        </span>
+
+        <h1>
+            Buat CV Lebih Baik,<br>
+            <span>Raih Karier Impianmu.</span>
+        </h1>
+
+        <p>
+            Analisis CV kamu menggunakan Artificial Intelligence.
+            Temukan kelebihan, kekurangan, dan dapatkan rekomendasi
+            agar lebih siap menghadapi dunia kerja.
+        </p>
+    </div>
+</section>
+
+<section class="container pb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <div class="main-card">
+
+                <div class="mb-4">
+                    <h4 class="fw-bold">
+                        <i class="bi bi-file-earmark-person text-primary"></i>
+                        Analisis CV Kamu
+                    </h4>
+
+                    <p class="text-secondary mb-0">
+                        Lengkapi informasi berikut untuk memulai analisis.
+                    </p>
+                </div>
+
+                <form id="cvForm">
+
+                    <div class="mb-4">
+                        <label class="form-label">
+                            Posisi Pekerjaan yang Dilamar
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="position"
+                            placeholder="Contoh: Staff Administrasi"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">
+                            Isi Curriculum Vitae (CV)
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="cv"
+                            placeholder="Masukkan isi CV kamu di sini...
+
+Contoh:
+Nama: Galang Adrian
+Pendidikan: SMK Bina Mandiri
+Pengalaman: Operator Produksi
+Keahlian: Microsoft Office, Komunikasi, Kerja Tim..."
+                            maxlength="12000"
+                            required
+                        ></textarea>
+
+                        <div class="text-end mt-2">
+                            <small class="text-secondary">
+                                <span id="charCount">0</span>/12000 karakter
+                            </small>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-analyze" id="analyzeBtn">
+                        <i class="bi bi-stars"></i>
+                        Analisis CV Sekarang
+                    </button>
+
+                </form>
+
+                <div class="loading" id="loading">
+                    <div class="spinner-border text-primary mb-3"></div>
+                    <h5 class="fw-bold">AI sedang menganalisis CV kamu...</h5>
+                    <p class="text-secondary">
+                        Mohon tunggu, proses ini membutuhkan beberapa saat.
+                    </p>
+                </div>
+
+                <div id="errorMessage" class="alert alert-danger mt-4" style="display:none"></div>
+
+            </div>
+
+            <div id="resultSection" class="main-card">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold mb-0">
+                        <i class="bi bi-clipboard-check text-primary"></i>
+                        Hasil Analisis CV
+                    </h4>
+
+                    <button class="btn btn-outline-primary btn-sm"
+                        onclick="copyResult()">
+                        <i class="bi bi-copy"></i> Salin
+                    </button>
+                </div>
+
+                <div id="resultContent" class="result-content"></div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<section class="container pb-4">
+    <div class="text-center mb-4">
+        <h3 class="fw-bold">Mengapa CVSmart AI?</h3>
+        <p class="text-secondary">
+            Bantu persiapkan CV terbaikmu dengan teknologi AI.
+        </p>
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-speedometer2"></i>
+                </div>
+                <h5 class="fw-bold">Analisis Cepat</h5>
+                <p class="text-secondary mb-0">
+                    Dapatkan evaluasi CV dengan bantuan AI dalam waktu singkat.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <h5 class="fw-bold">Evaluasi CV</h5>
+                <p class="text-secondary mb-0">
+                    Ketahui kelebihan dan kekurangan CV berdasarkan posisi pekerjaan.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-lightbulb"></i>
+                </div>
+                <h5 class="fw-bold">Rekomendasi AI</h5>
+                <p class="text-secondary mb-0">
+                    Dapatkan saran untuk meningkatkan kualitas CV secara profesional.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="fw-bold text-dark mb-1">CVSmart AI</div>
+        <small>AI-Powered CV Analyzer &copy; 2026</small>
+        <br>
+        <small>Developed for Big Data Final Examination</small>
+    </div>
+</footer>
+
+<script>
+    const cvForm = document.getElementById("cvForm");
+    const cvInput = document.getElementById("cv");
+    const positionInput = document.getElementById("position");
+
+    cvInput.addEventListener("input", function () {
+        document.getElementById("charCount").textContent = this.value.length;
+    });
+
+    cvForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const cv = cvInput.value.trim();
+        const position = positionInput.value.trim();
+
+        if (cv.length < 30) {
+            alert("Masukkan isi CV yang lebih lengkap (minimal 30 karakter).");
+            return;
+        }
+
+        const loading = document.getElementById("loading");
+        const resultSection = document.getElementById("resultSection");
+        const errorMessage = document.getElementById("errorMessage");
+        const analyzeBtn = document.getElementById("analyzeBtn");
+
+        loading.style.display = "block";
+        resultSection.style.display = "none";
+        errorMessage.style.display = "none";
+        analyzeBtn.disabled = true;
+
+        try {
+            const response = await fetch("/api/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    cv: cv,
+                    position: position
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Gagal menganalisis CV.");
+            }
+
+            document.getElementById("resultContent").textContent =
+                data.analysis;
+
+            resultSection.style.display = "block";
+
+            resultSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        } catch (error) {
+            errorMessage.textContent = error.message;
+            errorMessage.style.display = "block";
+
+        } finally {
+            loading.style.display = "none";
+            analyzeBtn.disabled = false;
+        }
+    });
+
+    function copyResult() {
+        const result = document.getElementById("resultContent").textContent;
+
+        navigator.clipboard.writeText(result)
+            .then(() => alert("Hasil analisis berhasil disalin!"))
+            .catch(() => alert("Gagal menyalin hasil."));
+    }
+</script>
+
+</body>
+</html>
